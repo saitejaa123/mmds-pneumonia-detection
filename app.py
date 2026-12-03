@@ -88,7 +88,6 @@ with st.sidebar:
         "🧩 FP-Growth Patterns",
         "🖼️ PCA Visualisation",
         "📁 Dataset & Pipeline",
-        "📄 Download Report",
     ], label_visibility="collapsed")
     st.markdown("---")
     st.markdown("**Dataset**")
@@ -780,38 +779,6 @@ elif page == "📁 Dataset & Pipeline":
         | Java | OpenJDK | 25.0.2 |
         | Python | CPython | 3.15.2 |
         """)
-
-# =============================================================================
-# PAGE: DOWNLOAD REPORT
-# =============================================================================
-elif page == "📄 Download Report":
-    st.markdown("## 📄 IEEE Project Report")
-    if os.path.isfile(PDF):
-        st.success("✅ IEEE-format report is ready!")
-        with open(PDF,"rb") as f:
-            st.download_button(
-                label="📥 Download IEEE Report (PDF)",
-                data=f,
-                file_name="Pneumonia_Detection_MMDS_Report.pdf",
-                mime="application/pdf",
-                use_container_width=True)
-        st.markdown("""
-        | Section | Content |
-        |---|---|
-        | Abstract | Pipeline overview + key results |
-        | I. Introduction | Problem, contributions |
-        | II. Related Work | CheXNet, NIH dataset, Spark, MLlib |
-        | III. Dataset | NIH stats, label strategy |
-        | IV. Methodology | DenseNet121, classification, clustering |
-        | V. Results | All tables + figures |
-        | VI. Dashboard | Streamlit implementation |
-        | VII. Discussion | Analysis + limitations |
-        | VIII–X. | Hardware, Threats, Conclusion |
-        | References | 20 IEEE citations |
-        """)
-    if os.path.isfile(PNG):
-        st.image(PNG, caption="PCA Cluster Visualisation (embedded in report)",
-                 width=500)
 
 # ── Footer ─────────────────────────────────────────────────────────────────────
 st.markdown("---")
